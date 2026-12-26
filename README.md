@@ -5,16 +5,16 @@
 <p align="center">
   <a href="AUTOGPTEVOLUTION.py#L36-L84" title="Follow the two message histories"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/supermeipork/ai-fight-ai@fc5c77f5577768f122315668f61400b9ea4e386b/docs/still/debate.svg"><img width="100%" src="https://cdn.jsdelivr.net/gh/supermeipork/ai-fight-ai@fc5c77f5577768f122315668f61400b9ea4e386b/docs/debate.svg" alt="Two robots debate how to study. “Read it twice.” “What stuck?” “Quiz me.” “Book closed?” Scripted illustration."></picture></a>
   <br>
-  <sub>Scripted dialogue · 手写示例，实际运行时由模型生成中文回复</sub>
+  <sub>Scripted dialogue · 手写示例</sub>
 </p>
 
-同一个模型扮演两位辩手。A 负责追问假设，B 负责换个角度反驳。两边各自保留一份消息历史，每次只把对手最新一轮发言和下一轮的提示交给另一边。
+同一个模型扮演两位辩手，用中文轮流发言。A 负责追问假设，B 负责换个角度反驳。两边各自保留一份消息历史，每次只把对手最新一轮发言和下一轮的提示交给另一边。
 
 可以从 [AUTOGPTEVOLUTION.py](AUTOGPTEVOLUTION.py) 开始。它用“怎样学习效率最高”作论题。观察第二轮 A 的输入，就能看出这个实验和单个模型连续续写的区别。
 
 ## 两轮对话的数据流
 
-| 调用 | 当前角色保留的上下文 | 本轮新输入 |
+| 轮次 | 已有上下文 | 新输入 |
 | --- | --- | --- |
 | A₁ | A 的角色指令 | 原始论题 |
 | B₁ | B 的角色指令 | A₁ 的发言与反驳提示 |
