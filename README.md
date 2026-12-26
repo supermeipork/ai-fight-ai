@@ -1,4 +1,12 @@
-# AI Fight AI · 两个角色怎样记住同一场辩论
+# AI Fight AI
+
+**What happens when a model has to argue with itself?** Two roles share a topic and keep separate chat histories. Click the illustration to follow a reply from one side to the other.
+
+<p align="center">
+  <a href="AUTOGPTEVOLUTION.py#L36-L84" title="Follow the two message histories"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/supermeipork/ai-fight-ai@fc5c77f5577768f122315668f61400b9ea4e386b/docs/still/debate.svg"><img width="100%" src="https://cdn.jsdelivr.net/gh/supermeipork/ai-fight-ai@fc5c77f5577768f122315668f61400b9ea4e386b/docs/debate.svg" alt="Two robots debate how to study. “Read it twice.” “What stuck?” “Quiz me.” “Book closed?” Scripted illustration."></picture></a>
+  <br>
+  <sub>Scripted dialogue · 手写示例，实际运行时由模型生成中文回复</sub>
+</p>
 
 同一个模型扮演两位辩手。A 负责追问假设，B 负责换个角度反驳。两边各自保留一份消息历史，每次只把对手最新一轮发言和下一轮的提示交给另一边。
 
@@ -17,7 +25,9 @@
 
 ## 试跑两轮
 
-在 Bash 下准备 Python 环境。使用你有权访问、支持 Chat Completions 的服务，按提示输入配置。脚本会发起真实请求，两轮双人辩论通常调用四次模型。
+Run the Bash example below with a Chat Completions endpoint you have permission to use. Two rounds normally make four API calls and may incur charges.
+
+在 Bash 下准备 Python 环境，按提示输入服务地址、模型名和密钥。两轮双人辩论通常调用四次模型，可能产生费用。
 
 ```bash
 python3 -m venv .venv
