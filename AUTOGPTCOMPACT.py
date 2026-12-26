@@ -1,15 +1,15 @@
-
+import os
 import time
 from openai import OpenAI
 
-# 1. 初始化客户端（替换为你真实的 API Key，如果没有密码可以随便填 "EMPTY"）
+# 1. 从环境变量读取服务地址和密钥
 client = OpenAI(
-    base_url="http://23.80.88.8:8080/v1",
-    api_key="sk-a6d46a1d4baa5f309b410bc595206498984db810e3f241f721b7d075ad1d014c" 
+    base_url=os.environ["OPENAI_BASE_URL"],
+    api_key=os.environ["OPENAI_API_KEY"],
 )
 
 # 你使用的模型名称，根据你的实际情况修改，比如 "gpt-4" 或 "gpt-5.4"
-MODEL_NAME = "gpt-5.4" 
+MODEL_NAME = os.getenv("OPENAI_MODEL", "gpt-5.4")
 
 # 2. 设定初始上下文
 # 给 AI 设定一个身份，让对话更有深度，并限制字数防止它长篇大论
@@ -22,7 +22,7 @@ print("========== AI 哲学探讨开始 ==========\n")
 print(f"[初始发问]: {messages[1]['content']}\n")
 
 # 3. 设定对话轮数（建议先设置 5-10 轮测试一下）
-MAX_ROUNDS = 5
+MAX_ROUNDS = int(os.getenv("DEBATE_ROUNDS", "5"))
 
 for i in range(MAX_ROUNDS):
     try:

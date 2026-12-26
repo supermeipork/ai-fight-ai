@@ -1,3 +1,4 @@
+import os
 import time
 import sys
 import random
@@ -30,11 +31,11 @@ from openai import OpenAI
 
 # 1. 初始化客户端
 client = OpenAI(
-    base_url="http://23.80.88.8:8080/v1",
-    api_key="sk-a6d46a1d4baa5f309b410bc595206498984db810e3f241f721b7d075ad1d014c" 
+    base_url=os.environ["OPENAI_BASE_URL"],
+    api_key=os.environ["OPENAI_API_KEY"],
 )
 
-MODEL_NAME = "gpt-5.4" 
+MODEL_NAME = os.getenv("OPENAI_MODEL", "gpt-5.4")
 
 # 2. 赋予两个学者的纯英文核心指令 (加入进化机制)
 
@@ -70,7 +71,7 @@ stream_print(f"[主席发言]: {topic}\n")
 
 messages_ai1.append({"role": "user", "content": topic})
 
-MAX_ROUNDS = 6 
+MAX_ROUNDS = int(os.getenv("DEBATE_ROUNDS", "6"))
 
 for i in range(MAX_ROUNDS):
     try:
